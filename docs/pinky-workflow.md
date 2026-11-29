@@ -7,7 +7,7 @@ Pinky 是桌面端的 MCP 手机操作网关。本项目开发期的手机界面
 ## 接入
 
 - Windows 安装包 pinky-setup-2026.1125.9-amd64.exe 安装到 `%LOCALAPPDATA%\Programs\Pinky`。
-- 设备 95f79212 通过 USB 连接，Pinky 复用系统 adb。
+- 测试设备通过 USB 连接，Pinky 复用系统 adb。
 - DeepSeek Harness 的 desktop profile 在 `cordis.patch.yml` 中包含 `mcp-pinky` 条目，stdio 传输，命令为 `Pinky.exe` 加 `mcp` 参数；重启 DSH 后工具以 `mcp__pinky__phone_*` 名称出现。
 - 首次连接需要在 Pinky 窗口批准 agent 并选择权限范围。
 - 小米、Redmi、POCO 设备需要在开发者选项打开「USB 调试（安全设置）」，否则 companion 不能点击与输入。

@@ -12,7 +12,14 @@ TABLES = ["Account", "orders", "Shipment", "SourceRef", "TrackingEvent", "Shipme
 PREFS = ["settings.xml", "encrypted_credentials.xml", "webview_profiles.xml", "work_schedules.xml"]
 PKG = "com.logisticsmanagement.app"
 DEFAULT_ADB = "D:/Android/Sdk/platform-tools/adb.exe"
-DEFAULT_SERIAL = "95f79212"
+
+
+def adb_serial(adb):
+    result = subprocess.run([adb, "get-serialno"], capture_output=True)
+    serial = result.stdout.decode("utf-8", "replace").strip()
+    if result.returncode != 0 or not serial or serial == "unknown":
+        raise SystemExit("没有连接的设备，可用 --serial 指定序列号")
+    return serial
 
 
 def adb_text(adb, serial, *arguments):
@@ -28,6 +35,8 @@ def adb_bytes(adb, serial, *arguments):
 
 
 def capture(args):
+    if not args.serial:
+        args.serial = adb_serial(args.adb)
     state = Path(args.state)
     (state / "db").mkdir(parents=True, exist_ok=True)
     (state / "prefs").mkdir(parents=True, exist_ok=True)
@@ -259,7 +268,7 @@ def parse_args():
     capture_parser = sub.add_parser("capture")
     capture_parser.add_argument("--state", required=True)
     capture_parser.add_argument("--adb", default=DEFAULT_ADB)
-    capture_parser.add_argument("--serial", default=DEFAULT_SERIAL)
+    capture_parser.add_argument("--serial")
     snapshot_parser = sub.add_parser("snapshot")
     snapshot_parser.add_argument("--state", required=True)
     compare_parser = sub.add_parser("compare")

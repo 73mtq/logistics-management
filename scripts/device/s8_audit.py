@@ -68,7 +68,7 @@ def parse_args():
         item = sub.add_parser(name)
         item.add_argument("--state", required=True)
         item.add_argument("--adb", default=s6_audit.DEFAULT_ADB)
-        item.add_argument("--serial", default=s6_audit.DEFAULT_SERIAL)
+        item.add_argument("--serial")
         if name == "capture":
             item.add_argument("--no-force-stop", action="store_true")
     compare_parser = sub.add_parser("compare")

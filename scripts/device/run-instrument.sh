@@ -13,7 +13,13 @@ if [ -e "${log}" ]; then
   exit 1
 fi
 
-args=(-s 95f79212 shell am instrument -w -r -e class "${class}" -e runName "${run}")
+serial=${ANDROID_SERIAL:-$("${adb}" get-serialno 2>/dev/null)}
+if [ -z "${serial}" ] || [ "${serial}" = "unknown" ]; then
+  echo "没有连接的设备，可用 ANDROID_SERIAL 指定序列号"
+  exit 1
+fi
+
+args=(-s "${serial}" shell am instrument -w -r -e class "${class}" -e runName "${run}")
 for item in "$@"; do
   args+=(-e "${item%%=*}" "${item#*=}")
 done
